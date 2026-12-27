@@ -127,7 +127,7 @@ They are in `privacy-check.json`, next to your code.
 
 ## How often it is right
 
-We built 44 pages and 20 changes with a known right answer, and tested them over and over with version 1.0.0. It was right in all 1,280 tests.
+We built 45 pages and 20 changes with a known right answer, and tested them over and over with version 1.0.0. It was right in all 1,300 tests.
 
 Real websites are harder. We took 75 from a list of popular domains, by a fixed rule, and compared each with a copy of itself, where nothing is new:
 
