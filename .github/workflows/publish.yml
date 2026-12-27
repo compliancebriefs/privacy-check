@@ -1,0 +1,26 @@
+# Hands a new version to npm, where it waits until a maintainer approves it.
+name: Publish
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  # npm knows this workflow, so it needs no password.
+  id-token: write
+
+jobs:
+  npm:
+    # A maintainer published the first version, because npm has to know the package first.
+    if: github.ref_name != 'v1.0.0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag names the version in package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node --print 'require("./package.json").version')"
+      - run: npx --yes npm@11 stage publish

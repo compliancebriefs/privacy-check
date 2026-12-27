@@ -1,0 +1,27 @@
+name: Compliance Briefs privacy check
+description: Finds the trackers that a change adds to your site, and says so on the pull request.
+author: Compliance Briefs
+branding:
+  icon: eye
+  color: blue
+
+inputs:
+  url:
+    description: Where the change runs. Without this, "start" or "folder", the check waits for the preview that Vercel, Netlify, Cloudflare or Render puts online.
+  start:
+    description: The command that starts the site, such as "npx next start". Needs "url" too if it doesn't say where the site runs.
+  folder:
+    description: A folder with the finished site in it, instead of an address.
+  live:
+    description: Where the live site is, if it isn't in privacy-check.json. What it does already doesn't count as new.
+  mode:
+    description: '"warn" or "block". Overrides privacy-check.json.'
+  in:
+    description: The folder of the site, when a repository holds several.
+  token:
+    description: For the comment on the pull request, and to find the preview.
+    default: ${{ github.token }}
+
+runs:
+  using: node24
+  main: lib/action.js
